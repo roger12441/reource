@@ -1,0 +1,23 @@
+services:
+
+  backend:
+    image: yourdockerhubusername/verify2-backend:v1
+    container_name: verify2-backend
+    networks:
+      - verify2-net
+    restart: unless-stopped
+
+  frontend:
+    image: yourdockerhubusername/verify2-frontend:v1
+    container_name: verify2-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - verify2-net
+    restart: unless-stopped
+
+networks:
+  verify2-net:
+    driver: bridge
